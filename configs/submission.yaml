@@ -1,0 +1,81 @@
+seed: 42
+torch_threads: 4
+output: runs/submission
+marker_dictionary: configs/markers.yaml
+
+planner:
+  enabled: true
+  require_training_plan: true
+  model: gpt-5.6-terra
+  max_candidates: 3
+
+goals:
+  pbmc: Predict RNA expression from paired ATAC profiles, prioritize gene-wise correlation, and evaluate RNA-reference cell type prediction.
+  stimage: Predict RNA expression from histology, prioritize gene-wise correlation, and assess joint histology/RNA spatial clustering.
+
+pbmc:
+  root: data/pbmc
+  min_genes: 200
+  max_mt_fraction: 0.20
+  upper_depth_quantile: 0.99
+  min_detection_fraction: 0.005
+  min_tss: 2.0
+  max_nucleosome: 2.0
+  annotation:
+    clusterer: leiden
+    neighbors: 15
+    resolution: 0.6
+    min_positive: 2
+    marker_pct: 0.10
+    marker_margin: 0.25
+    min_vote: 0.60
+    distance_quantile: 0.99
+  classifier_c: [0.01, 0.1, 1.0, 10.0]
+  lsi_baseline: true
+  plot_umap: true
+  methods:
+    scPairing:
+      epochs: 300
+      batch_size: 2000
+      lr: 0.005
+    scPair:
+      epochs: 1000
+      patience: 25
+      batch_size: 130
+      hidden: [800, 30]
+      lr: 0.001
+      mapping_lr: 0.001
+    Ridge:
+      alpha: 1.0
+      latent_dim: 50
+
+stimage:
+  root: data/stimage
+  revision: b2073c6e8bb7e6d8dfd15c0db6134ba4f2a8a84f
+  image_cache: data/clip_cache
+  clip_model: openai/clip-vit-base-patch32
+  clip_revision: 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268
+  clip_batch_size: 32
+  n_genes: 256
+  min_detection_fraction: 0.01
+  latent_dim: 128
+  cluster_protocol: fixed_7
+  cluster_baselines: true
+  methods:
+    S1:
+      epochs: 150
+      patience: 20
+      batch_size: 512
+      lr: 0.001
+      objective: soft
+      temperature: 1.0
+      neighbors: 50
+    S2:
+      epochs: 150
+      patience: 20
+      batch_size: 512
+      lr: 0.001
+      lambda_align: 0.5
+    Ridge:
+      alpha: 1.0
+      latent_dim: 64

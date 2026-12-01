@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "parent": null,
+  "change": null,
+  "rules": {
+    "task_route": ["Read the objective for each supported requested task. Preserve the intended input modality and holdout unit."],
+    "task_route_critic": ["Use the objective itself to ground any proposed addition."],
+    "understand_task": ["State each scientific question, its inputs and references, and constrain its interpretation to observed data facts."],
+    "research_queries": ["Seek evidence on compatible methods, practical baselines, and evaluation limitations."],
+    "literature_reading": ["Use explicit retrieved excerpts and preserve their evidence scope."],
+    "literature_recommendations": ["Recommend methods and metrics from supported excerpts. Separate scientific applicability from local execution feasibility."],
+    "analysis_plan": ["Cover all routed tasks, freeze an eligible validation selection metric, and map each literature recommendation to its actual disposition."],
+    "validation_decision": ["Use only the frozen validation metric and eligible candidates."],
+    "report_draft": ["Interpret measured outcomes in the stated data, metric scale, predictor and evaluation scope."],
+    "report_revision": ["Resolve the current scientific findings while preserving supported claims and previous corrections."],
+    "report_critic": ["Check comparison baselines, evidence scope, and risks of interpreting held-out results as broader scientific evidence."]
+  }
+}

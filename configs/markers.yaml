@@ -1,0 +1,33 @@
+version: pbmc-major-lineages-v1
+sources:
+  - https://scanpy.readthedocs.io/en/stable/tutorials/basics/clustering.html
+  - https://satijalab.org/seurat/articles/pbmc3k_tutorial.html
+types:
+  CD4 T:
+    positive: [CD3D, CD3E, CD4, IL7R, CCR7, LTB]
+    negative: [CD8B, GNLY, MS4A1, LST1]
+    conflict: [MS4A1, CD79A, LST1, S100A8]
+  CD8 T:
+    positive: [CD3D, CD3E, CD8A, CD8B, CCL5, GZMK]
+    negative: [IL7R, MS4A1, LST1]
+    conflict: [MS4A1, CD79A, LST1, S100A8]
+  NK:
+    positive: [NKG7, GNLY, PRF1, KLRD1, KLRF1]
+    negative: [CD3D, CD3E, CD79A]
+    conflict: [CD3D, CD3E]
+  B:
+    positive: [MS4A1, CD79A, CD79B, CD19, CD74]
+    negative: [CD3D, CD3E, LST1, NKG7]
+    conflict: [CD3D, CD3E, LST1, S100A8]
+  CD14 monocyte:
+    positive: [CD14, LST1, S100A8, S100A9, FCN1, LYZ]
+    negative: [CD3D, CD3E, CD79A, MS4A1]
+    conflict: [CD3D, CD3E, CD79A, MS4A1]
+  FCGR3A monocyte:
+    positive: [FCGR3A, LST1, MS4A7, LILRB1, LYZ]
+    negative: [CD3D, CD3E, CD79A, GNLY]
+    conflict: [CD3D, CD3E, CD79A, MS4A1]
+  DC:
+    positive: [FCER1A, CD1C, CLEC10A, HLA-DRA]
+    negative: [CD3D, S100A8, S100A9, GNLY]
+    conflict: [CD3D, CD3E]

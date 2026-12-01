@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "id": "pbmc-paired-objective",
+      "split": "development",
+      "source_run": "pbmc-11428032",
+      "capture": "pbmc-paired-objective/001_task_route.json",
+      "expected": {
+        "tasks": [
+          "expression_prediction",
+          "cell_type_prediction"
+        ]
+      }
+    },
+    {
+      "id": "stimage-paired-objective",
+      "split": "holdout",
+      "source_run": "stimage-11428033",
+      "capture": "stimage-paired-objective/001_task_route.json",
+      "expected": {
+        "tasks": [
+          "expression_prediction",
+          "spatial_clustering"
+        ]
+      }
+    },
+    {
+      "id": "pbmc-expression-only",
+      "split": "holdout",
+      "source_run": null,
+      "capture": "pbmc-expression-only/001_task_route.json",
+      "expected": {
+        "tasks": [
+          "expression_prediction"
+        ]
+      }
+    }
+  ]
+}

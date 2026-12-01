@@ -1,0 +1,64 @@
+{
+  "stage": "task_route",
+  "instruction": "Map the user's goal to executable tasks. Reject unsupported directions, modalities, causal or clinical claims, and goals outside the registered capabilities. The multimodal specialist can execute multiple tasks. Include every supported analysis explicitly requested for that specialist. The other specialists accept a single task. Set embedding_eda only for the generative representation_learning task when a downstream exploration or visualization of the learned embedding is part of the goal. Multimodal expression prediction maps ATAC or histology to RNA, cell type prediction uses RNA-derived reference labels, and spatial clustering uses observed RNA and histology. Dimension reduction EDA accepts descriptive visualization and geometric exploration of a feature matrix. Include required tasks and preserve previously selected tasks on revision. If unsupported, return no tasks.",
+  "evidence": {
+    "goal": "Predict RNA expression using only ATAC. Limit the analysis to expression prediction.",
+    "specialist": "p3_multimodal",
+    "profile": {
+      "format": "10x_feature_barcode_h5",
+      "modalities": [
+        "RNA",
+        "ATAC"
+      ],
+      "sample_count": 10970,
+      "split_unit": "cell",
+      "paired_by": "shared_barcode"
+    },
+    "allowed_tasks": [
+      "expression_prediction",
+      "cell_type_prediction"
+    ],
+    "required_tasks": [],
+    "previous_tasks": [],
+    "omissions": []
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "supported",
+          "unsupported"
+        ]
+      },
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "expression_prediction",
+            "cell_type_prediction"
+          ]
+        }
+      },
+      "embedding_eda": {
+        "type": "boolean"
+      },
+      "rationale": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "tasks",
+      "embedding_eda",
+      "rationale"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "role": "fast",
+    "max_tokens": 1500
+  }
+}
